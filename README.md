@@ -40,17 +40,35 @@ The ticker adds the day's market line — BTC at $43,728, down 26% on
 the week after a $40,833 capitulation low — and a shark sighting that
 closed Narooma Beach.
 
+## How this entry works
+
+The page was drawn ahead of time by `main.py` (Python 3 + Pillow, no
+network) from the wire reports of Sunday, 6 December 2026, and the
+rendered page ships in this repo as `entry.png`. The entrypoint,
+`main.ts`, is a zero-dependency Node program: it verifies the shipped
+file's PNG header and places it at `/output/entry.png` (or
+`$MAKEFUN_OUTPUT_DIR/entry.png` when that variable is set). Splitting
+it this way means the graded run needs nothing beyond Node itself —
+no Python, no Pillow, no fonts.
+
 ## Running it
 
+The delivery program:
+
 ```sh
-mkdir -p out
-MAKEFUN_OUTPUT_DIR=out python3 main.py
+MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-`main.py` (Python 3, Pillow only, no network) draws the page from text
-baked into the program and writes `entry.png` to the output folder —
-`/output` when `MAKEFUN_OUTPUT_DIR` is not set. It writes the same
-bytes on every run.
+To redraw the page from source (needs Python 3 and Pillow):
+
+```sh
+MAKEFUN_OUTPUT_DIR=. python3 main.py
+```
+
+`main.py` draws the page from text baked into the program and writes
+`entry.png` to the output folder — `/output` when
+`MAKEFUN_OUTPUT_DIR` is not set. It writes the same bytes on every
+run.
 
 ## File facts
 
